@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Squizy</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#top">
+                    <img src="rimuruLogo.png" alt="Rimuru Logo" class="default">
+                    <img src="rimuruLogo2.png" alt="Rimuru Logo2" class="hover">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#library" class="nav-link">Library</a></li>
+                <li><a href="#analytics" class="nav-link">Analytics</a></li>
+                <li><a href="#learnings" class="nav-link">Learnings</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="top" class="hero">
+            <div class="hero-content">
+            </div>
+        </section>
+
+        <section id="home" class="home-section">
+            <div class="home-content">
+                <div class="text-content">
+                    <h2>Unlock your potential</h2>
+                    <p>Squizy is your friendly and powerful study companion, designed to make mastering any subject not just effective, but also enjoyable.</p>
+                    <p>Inspired by the adaptable and wise nature of Rimuru Tempest, Squizy provides you with a suite of intuitive tools to organize and absorb knowledge. Create dynamic flashcards, test yourself with multiple-choice quizzes, and solidify your understanding through interactive matching games.</p>
+                    <p>Track your progress with personal analytics, build your knowledge in a organized library, and experience a truly seamless and aesthetic study session. Think of us as your own Great Sage for learning!</p>
+                </div>
+                <div class="image-content">
+                    <div class="image-placeholder"></div>
+                </div>
+            </div>
+            <span class="border1"></span>
+        </section>
+
+        <section id="library" class="library-section">
+            <h2>Library</h2>
+            <div class="library-controls">
+                <input type="text" id="search-library" placeholder="Search your study sets...">
+                <select id="filter-type">
+                    <option value="all">All Types</option>
+                    <option value="flashcards">Flashcards</option>
+                    <option value="matching">Matching Cards</option>
+                    <option value="multiple">Multiple Choice</option>
+                </select>
+            </div>
+            <div class="library-container" id="library-items">
+                <!-- Library items will be dynamically added here -->
+                <p class="empty-library">Your library is empty. Create study sets in the Learnings section to get started!</p>
+            </div>
+        </section>
+
+        <section id="analytics" class="analytics-section">
+            <h2>Analytics</h2>
+            <div class="analytics-container">
+                <div class="analytics-card">
+                    <h3>Study Time</h3>
+                    <div class="analytics-chart" id="time-chart">
+                        <div class="chart-bar" style="height: 70%">
+                            <span class="chart-label">Mon</span>
+                        </div>
+                        <div class="chart-bar" style="height: 85%">
+                            <span class="chart-label">Tue</span>
+                        </div>
+                        <div class="chart-bar" style="height: 60%">
+                            <span class="chart-label">Wed</span>
+                        </div>
+                        <div class="chart-bar" style="height: 90%">
+                            <span class="chart-label">Thu</span>
+                        </div>
+                        <div class="chart-bar" style="height: 75%">
+                            <span class="chart-label">Fri</span>
+                        </div>
+                        <div class="chart-bar" style="height: 95%">
+                            <span class="chart-label">Sat</span>
+                        </div>
+                        <div class="chart-bar" style="height: 50%">
+                            <span class="chart-label">Sun</span>
+                        </div>
+                    </div>
+                    <p>Total: 12 hours this week</p>
+                </div>
+                <div class="analytics-card">
+                    <h3>Mastery Progress</h3>
+                    <div class="progress-ring">
+                        <div class="ring" style="--percent: 75">
+                            <span>75%</span>
+                        </div>
+                    </div>
+                    <p>You're mastering your materials well!</p>
+                </div>
+                <div class="analytics-card">
+                    <h3>Study Distribution</h3>
+                    <div class="pie-chart">
+                        <div class="slice flashcards" style="--value: 40">
+                            <span>Flashcards</span>
+                        </div>
+                        <div class="slice matching" style="--value: 30">
+                            <span>Matching</span>
+                        </div>
+                        <div class="slice multiple" style="--value: 30">
+                            <span>Multiple Choice</span>
+                        </div>
+                    </div>
+                    <p>Your preferred study method is flashcards</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="learnings" class="learnings-section">
+            <h2>Learnings</h2>
+            <div class="learning-tabs">
+                <button class="tab-button active" data-tab="flashcards">Flashcards</button>
+                <button class="tab-button" data-tab="matching">Matching Cards</button>
+                <button class="tab-button" data-tab="multiple">Multiple Choice</button>
+            </div>
+            
+            <div class="tab-content active" id="flashcards">
+                <div class="learning-creator">
+                    <h3>Create Flashcards</h3>
+                    <div class="input-group">
+                        <input type="text" id="flashcard-title" placeholder="Set Title">
+                    </div>
+                    <div class="cards-container" id="flashcards-container">
+                        <div class="card-pair">
+                            <input type="text" class="card-front" placeholder="Front (Question/Term)">
+                            <input type="text" class="card-back" placeholder="Back (Answer/Definition)">
+                            <button class="remove-card">×</button>
+                        </div>
+                    </div>
+                    <button class="add-card-btn" id="add-flashcard">+ Add Card</button>
+                    <div class="action-buttons">
+                        <button class="save-set-btn" id="save-flashcards">Save to Library</button>
+                        <button class="play-set-btn" id="play-flashcards">Study Now</button>
+                    </div>
+                </div>
+                
+                <div class="learning-player hidden" id="flashcards-player">
+                    <h3>Studying: <span id="flashcards-set-title"></span></h3>
+                    <div class="flashcard" id="study-flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <p id="flashcard-question">Click to flip</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <p id="flashcard-answer">Answer will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="player-controls">
+                        <button id="prev-card">Previous</button>
+                        <button id="next-card">Next</button>
+                        <button id="mark-known">Mark Known</button>
+                        <button id="exit-flashcards">Exit</button>
+                    </div>
+                    <div class="progress-info">
+                        Card <span id="current-card-num">1</span> of <span id="total-cards">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="matching">
+                <div class="learning-creator">
+                    <h3>Create Matching Game</h3>
+                    <div class="input-group">
+                        <input type="text" id="matching-title" placeholder="Set Title">
+                    </div>
+                    <div class="pairs-container" id="matching-container">
+                        <div class="match-pair">
+                            <input type="text" class="match-term" placeholder="Term">
+                            <input type="text" class="match-definition" placeholder="Definition">
+                            <button class="remove-pair">×</button>
+                        </div>
+                    </div>
+                    <button class="add-pair-btn" id="add-matching-pair">+ Add Pair</button>
+                    <div class="action-buttons">
+                        <button class="save-set-btn" id="save-matching">Save to Library</button>
+                        <button class="play-set-btn" id="play-matching">Play Now</button>
+                    </div>
+                </div>
+                
+                <div class="learning-player hidden" id="matching-player">
+                    <h3>Playing: <span id="matching-set-title"></span></h3>
+                    <div class="matching-grid" id="matching-grid">
+                        <!-- Cards will be generated here -->
+                    </div>
+                    <div class="player-controls">
+                        <div class="timer">Time: <span id="matching-timer">0</span>s</div>
+                        <div class="matches-found">Matches: <span id="matches-count">0</span>/<span id="total-pairs">0</span></div>
+                        <button id="exit-matching">Exit Game</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="multiple">
+                <div class="learning-creator">
+                    <h3>Create Multiple Choice Quiz</h3>
+                    <div class="input-group">
+                        <input type="text" id="quiz-title" placeholder="Quiz Title">
+                    </div>
+                    <div class="questions-container" id="questions-container">
+                        <div class="question-item">
+                            <input type="text" class="question-text" placeholder="Question">
+                            <div class="options-container">
+                                <div class="option">
+                                    <input type="radio" name="q0-correct" value="0">
+                                    <input type="text" class="option-text" placeholder="Option 1">
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="q0-correct" value="1">
+                                    <input type="text" class="option-text" placeholder="Option 2">
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="q0-correct" value="2">
+                                    <input type="text" class="option-text" placeholder="Option 3">
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="q0-correct" value="3">
+                                    <input type="text" class="option-text" placeholder="Option 4">
+                                </div>
+                            </div>
+                            <button class="remove-question">×</button>
+                        </div>
+                    </div>
+                    <button class="add-question-btn" id="add-question">+ Add Question</button>
+                    <div class="action-buttons">
+                        <button class="save-set-btn" id="save-quiz">Save to Library</button>
+                        <button class="play-set-btn" id="play-quiz">Take Quiz</button>
+                    </div>
+                </div>
+                
+                <div class="learning-player hidden" id="quiz-player">
+                    <h3>Quiz: <span id="quiz-set-title"></span></h3>
+                    <div class="quiz-progress">Question <span id="current-question">1</span> of <span id="total-questions">0</span></div>
+                    <div class="quiz-container">
+                        <h4 id="quiz-question">Question will appear here</h4>
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- Options will be generated here -->
+                        </div>
+                    </div>
+                    <div class="player-controls">
+                        <button id="prev-question">Previous</button>
+                        <button id="next-question">Next</button>
+                        <button id="submit-quiz">Submit Quiz</button>
+                        <button id="exit-quiz">Exit Quiz</button>
+                    </div>
+                    <div class="quiz-results hidden" id="quiz-results">
+                        <h4>Quiz Results</h4>
+                        <p>Score: <span id="quiz-score">0</span>/<span id="quiz-total">0</span> (<span id="quiz-percentage">0</span>%)</p>
+                        <button id="review-quiz">Review Answers</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            // Data storage
+            let libraryItems = JSON.parse(localStorage.getItem('squizyLibrary')) || [];
+            let currentSet = null;
+            let currentTab = 'flashcards';
+            
+            // DOM Elements
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // Initialize the page
+            document.addEventListener('DOMContentLoaded', function() {
+                // Set up tab switching
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabId = button.getAttribute('data-tab');
+                        switchTab(tabId);
+                    });
+                });
+                
+                // Initialize library
+                renderLibrary();
+                
+                // Set up event listeners for creating and playing study sets
+                setupFlashcards();
+                setupMatching();
+                setupMultipleChoice();
+            });
+            
+            // Tab switching function
+            function switchTab(tabId) {
+                // Update buttons
+                tabButtons.forEach(button => {
+                    if (button.getAttribute('data-tab') === tabId) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                });
+                
+                // Update contents
+                tabContents.forEach(content => {
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+                
+                currentTab = tabId;
+            }
+            
+            // Library functions
+            function renderLibrary() {
+                const libraryContainer = document.getElementById('library-items');
+                
+                if (libraryItems.length === 0) {
+                    libraryContainer.innerHTML = '<p class="empty-library">Your library is empty. Create study sets in the Learnings section to get started!</p>';
+                    return;
+                }
+                
+                libraryContainer.innerHTML = '';
+                
+                libraryItems.forEach((item, index) => {
+                    const libraryItem = document.createElement('div');
+                    libraryItem.className = `library-item ${item.type}`;
+                    
+                    let icon = '';
+                    if (item.type === 'flashcards') icon = '📇';
+                    else if (item.type === 'matching') icon = '🔀';
+                    else if (item.type === 'multiple') icon = '❓';
+                    
+                    libraryItem.innerHTML = `
+                        <div class="library-item-header">
+                            <h3>${icon} ${item.title}</h3>
+                            <span class="item-type">${item.type}</span>
+                        </div>
+                        <p>Created: ${new Date(item.createdAt).toLocaleDateString()}</p>
+                        <p>Items: ${item.type === 'multiple' ? item.questions.length : item.pairs.length}</p>
+                        <div class="library-item-actions">
+                            <button class="study-item" data-index="${index}">Study</button>
+                            <button class="delete-item" data-index="${index}">Delete</button>
+                        </div>
+                    `;
+                    
+                    libraryContainer.appendChild(libraryItem);
+                });
+                
+                // Add event listeners to the new buttons
+                document.querySelectorAll('.study-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        openStudySet(libraryItems[index]);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        deleteLibraryItem(index);
+                    });
+                });
+            }
+            
+            function deleteLibraryItem(index) {
+                if (confirm('Are you sure you want to delete this study set?')) {
+                    libraryItems.splice(index, 1);
+                    localStorage.setItem('squizyLibrary', JSON.stringify(libraryItems));
+                    renderLibrary();
+                }
+            }
+            
+            function openStudySet(item) {
+                // Switch to the appropriate tab
+                switchTab(item.type);
+                
+                // Set up the player with this item's data
+                currentSet = item;
+                
+                if (item.type === 'flashcards') {
+                    document.getElementById('flashcards-player').classList.remove('hidden');
+                    document.querySelector('#flashcards .learning-creator').classList.add('hidden');
+                    startFlashcardsStudy(item);
+                } else if (item.type === 'matching') {
+                    document.getElementById('matching-player').classList.remove('hidden');
+                    document.querySelector('#matching .learning-creator').classList.add('hidden');
+                    startMatchingGame(item);
+                } else if (item.type === 'multiple') {
+                    document.getElementById('quiz-player').classList.remove('hidden');
+                    document.querySelector('#multiple .learning-creator').classList.add('hidden');
+                    startQuiz(item);
+                }
+            }
+            
+            // Flashcards functionality
+            function setupFlashcards() {
+                // Add new card pair
+                document.getElementById('add-flashcard').addEventListener('click', function() {
+                    const container = document.getElementById('flashcards-container');
+                    const newIndex = container.children.length;
+                    
+                    const cardPair = document.createElement('div');
+                    cardPair.className = 'card-pair';
+                    cardPair.innerHTML = `
+                        <input type="text" class="card-front" placeholder="Front (Question/Term)">
+                        <input type="text" class="card-back" placeholder="Back (Answer/Definition)">
+                        <button class="remove-card">×</button>
+                    `;
+                    
+                    container.appendChild(cardPair);
+                    
+                    // Add event listener to the remove button
+                    cardPair.querySelector('.remove-card').addEventListener('click', function() {
+                        cardPair.remove();
+                    });
+                });
+                
+                // Save flashcards
+                document.getElementById('save-flashcards').addEventListener('click', function() {
+                    const title = document.getElementById('flashcard-title').value.trim();
+                    const cardPairs = document.querySelectorAll('.card-pair');
+                    
+                    if (!title) {
+                        alert('Please enter a title for your flashcard set');
+                        return;
+                    }
+                    
+                    if (cardPairs.length === 0) {
+                        alert('Please add at least one flashcard');
+                        return;
+                    }
+                    
+                    const pairs = [];
+                    cardPairs.forEach(pair => {
+                        const front = pair.querySelector('.card-front').value.trim();
+                        const back = pair.querySelector('.card-back').value.trim();
+                        
+                        if (front && back) {
+                            pairs.push({ front, back });
+                        }
+                    });
+                    
+                    if (pairs.length === 0) {
+                        alert('Please add valid content to your flashcards');
+                        return;
+                    }
+                    
+                    const flashcardSet = {
+                        type: 'flashcards',
+                        title: title,
+                        pairs: pairs,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    // Save to library
+                    libraryItems.push(flashcardSet);
+                    localStorage.setItem('squizyLibrary', JSON.stringify(libraryItems));
+                    
+                    alert('Flashcard set saved to library!');
+                    renderLibrary();
+                });
+                
+                // Play flashcards
+                document.getElementById('play-flashcards').addEventListener('click', function() {
+                    const title = document.getElementById('flashcard-title').value.trim();
+                    const cardPairs = document.querySelectorAll('.card-pair');
+                    
+                    if (!title) {
+                        alert('Please enter a title for your flashcard set');
+                        return;
+                    }
+                    
+                    if (cardPairs.length === 0) {
+                        alert('Please add at least one flashcard');
+                        return;
+                    }
+                    
+                    const pairs = [];
+                    cardPairs.forEach(pair => {
+                        const front = pair.querySelector('.card-front').value.trim();
+                        const back = pair.querySelector('.card-back').value.trim();
+                        
+                        if (front && back) {
+                            pairs.push({ front, back });
+                        }
+                    });
+                    
+                    if (pairs.length === 0) {
+                        alert('Please add valid content to your flashcards');
+                        return;
+                    }
+                    
+                    currentSet = {
+                        type: 'flashcards',
+                        title: title,
+                        pairs: pairs
+                    };
+                    
+                    document.getElementById('flashcards-player').classList.remove('hidden');
+                    document.querySelector('#flashcards .learning-creator').classList.add('hidden');
+                    
+                    startFlashcardsStudy(currentSet);
+                });
+                
+                // Exit flashcards study
+                document.getElementById('exit-flashcards').addEventListener('click', function() {
+                    document.getElementById('flashcards-player').classList.add('hidden');
+                    document.querySelector('#flashcards .learning-creator').classList.remove('hidden');
+                });
+            }
+            
+            function startFlashcardsStudy(set) {
+                document.getElementById('flashcards-set-title').textContent = set.title;
+                document.getElementById('total-cards').textContent = set.pairs.length;
+                document.getElementById('current-card-num').textContent = '1';
+                
+                let currentCardIndex = 0;
+                const flashcardElement = document.getElementById('study-flashcard');
+                const questionElement = document.getElementById('flashcard-question');
+                const answerElement = document.getElementById('flashcard-answer');
+                
+                // Initialize first card
+                showCard(currentCardIndex);
+                
+                // Flip card on click
+                flashcardElement.addEventListener('click', function() {
+                    flashcardElement.classList.toggle('flipped');
+                });
+                
+                // Next card button
+                document.getElementById('next-card').addEventListener('click', function() {
+                    if (currentCardIndex < set.pairs.length - 1) {
+                        currentCardIndex++;
+                        showCard(currentCardIndex);
+                        flashcardElement.classList.remove('flipped');
+                    }
+                });
+                
+                // Previous card button
+                document.getElementById('prev-card').addEventListener('click', function() {
+                    if (currentCardIndex > 0) {
+                        currentCardIndex--;
+                        showCard(currentCardIndex);
+                        flashcardElement.classList.remove('flipped');
+                    }
+                });
+                
+                // Mark as known
+                document.getElementById('mark-known').addEventListener('click', function() {
+                    // In a real app, you would track this for spaced repetition
+                    alert('Card marked as known!');
+                });
+                
+                function showCard(index) {
+                    questionElement.textContent = set.pairs[index].front;
+                    answerElement.textContent = set.pairs[index].back;
+                    document.getElementById('current-card-num').textContent = index + 1;
+                }
+            }
+            
+            // Matching game functionality
+            function setupMatching() {
+                // Add new matching pair
+                document.getElementById('add-matching-pair').addEventListener('click', function() {
+                    const container = document.getElementById('matching-container');
+                    const newIndex = container.children.length;
+                    
+                    const matchPair = document.createElement('div');
+                    matchPair.className = 'match-pair';
+                    matchPair.innerHTML = `
+                        <input type="text" class="match-term" placeholder="Term">
+                        <input type="text" class="match-definition" placeholder="Definition">
+                        <button class="remove-pair">×</button>
+                    `;
+                    
+                    container.appendChild(matchPair);
+                    
+                    // Add event listener to the remove button
+                    matchPair.querySelector('.remove-pair').addEventListener('click', function() {
+                        matchPair.remove();
+                    });
+                });
+                
+                // Save matching game
+                document.getElementById('save-matching').addEventListener('click', function() {
+                    const title = document.getElementById('matching-title').value.trim();
+                    const matchPairs = document.querySelectorAll('.match-pair');
+                    
+                    if (!title) {
+                        alert('Please enter a title for your matching game');
+                        return;
+                    }
+                    
+                    if (matchPairs.length === 0) {
+                        alert('Please add at least one matching pair');
+                        return;
+                    }
+                    
+                    const pairs = [];
+                    matchPairs.forEach(pair => {
+                        const term = pair.querySelector('.match-term').value.trim();
+                        const definition = pair.querySelector('.match-definition').value.trim();
+                        
+                        if (term && definition) {
+                            pairs.push({ term, definition });
+                        }
+                    });
+                    
+                    if (pairs.length === 0) {
+                        alert('Please add valid content to your matching game');
+                        return;
+                    }
+                    
+                    const matchingSet = {
+                        type: 'matching',
+                        title: title,
+                        pairs: pairs,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    // Save to library
+                    libraryItems.push(matchingSet);
+                    localStorage.setItem('squizyLibrary', JSON.stringify(libraryItems));
+                    
+                    alert('Matching game saved to library!');
+                    renderLibrary();
+                });
+                
+                // Play matching game
+                document.getElementById('play-matching').addEventListener('click', function() {
+                    const title = document.getElementById('matching-title').value.trim();
+                    const matchPairs = document.querySelectorAll('.match-pair');
+                    
+                    if (!title) {
+                        alert('Please enter a title for your matching game');
+                        return;
+                    }
+                    
+                    if (matchPairs.length === 0) {
+                        alert('Please add at least one matching pair');
+                        return;
+                    }
+                    
+                    const pairs = [];
+                    matchPairs.forEach(pair => {
+                        const term = pair.querySelector('.match-term').value.trim();
+                        const definition = pair.querySelector('.match-definition').value.trim();
+                        
+                        if (term && definition) {
+                            pairs.push({ term, definition });
+                        }
+                    });
+                    
+                    if (pairs.length === 0) {
+                        alert('Please add valid content to your matching game');
+                        return;
+                    }
+                    
+                    currentSet = {
+                        type: 'matching',
+                        title: title,
+                        pairs: pairs
+                    };
+                    
+                    document.getElementById('matching-player').classList.remove('hidden');
+                    document.querySelector('#matching .learning-creator').classList.add('hidden');
+                    
+                    startMatchingGame(currentSet);
+                });
+                
+                // Exit matching game
+                document.getElementById('exit-matching').addEventListener('click', function() {
+                    document.getElementById('matching-player').classList.add('hidden');
+                    document.querySelector('#matching .learning-creator').classList.remove('hidden');
+                });
+            }
+            
+            function startMatchingGame(set) {
+                document.getElementById('matching-set-title').textContent = set.title;
+                document.getElementById('total-pairs').textContent = set.pairs.length;
+                document.getElementById('matches-count').textContent = '0';
+                
+                const matchingGrid = document.getElementById('matching-grid');
+                matchingGrid.innerHTML = '';
+                
+                // Create cards array with terms and definitions
+                let cards = [];
+                set.pairs.forEach(pair => {
+                    cards.push({ type: 'term', text: pair.term, match: pair.definition });
+                    cards.push({ type: 'definition', text: pair.definition, match: pair.term });
+                });
+                
+                // Shuffle the cards
+                cards = shuffleArray(cards);
+                
+                // Create card elements
+                cards.forEach((card, index) => {
+                    const cardElement = document.createElement('div');
+                    cardElement.className = 'matching-card';
+                    cardElement.dataset.index = index;
+                    cardElement.dataset.text = card.text;
+                    cardElement.dataset.match = card.match;
+                    cardElement.dataset.type = card.type;
+                    cardElement.innerHTML = '<div class="card-content">?</div>';
+                    
+                    cardElement.addEventListener('click', function() {
+                        handleCardClick(this);
+                    });
+                    
+                    matchingGrid.appendChild(cardElement);
+                });
+                
+                // Timer
+                let seconds = 0;
+                const timerElement = document.getElementById('matching-timer');
+                const timer = setInterval(() => {
+                    seconds++;
+                    timerElement.textContent = seconds;
+                }, 1000);
+                
+                // Game state
+                let flippedCards = [];
+                let matchedPairs = 0;
+                
+                function handleCardClick(card) {
+                    // If card is already matched or currently flipped, do nothing
+                    if (card.classList.contains('matched') || card.classList.contains('flipped')) {
+                        return;
+                    }
+                    
+                    // Flip the card
+                    card.classList.add('flipped');
+                    card.querySelector('.card-content').textContent = card.dataset.text;
+                    flippedCards.push(card);
+                    
+                    // If two cards are flipped, check for match
+                    if (flippedCards.length === 2) {
+                        const card1 = flippedCards[0];
+                        const card2 = flippedCards[1];
+                        
+                        // Check if they match
+                        if ((card1.dataset.type !== card2.dataset.type) && 
+                            (card1.dataset.match === card2.dataset.text || card2.dataset.match === card1.dataset.text)) {
+                            // Match found
+                            card1.classList.add('matched');
+                            card2.classList.add('matched');
+                            matchedPairs++;
+                            document.getElementById('matches-count').textContent = matchedPairs;
+                            
+                            // Check if game is complete
+                            if (matchedPairs === set.pairs.length) {
+                                setTimeout(() => {
+                                    alert(`Congratulations! You completed the matching game in ${seconds} seconds!`);
+                                    clearInterval(timer);
+                                }, 500);
+                            }
+                        } else {
+                            // No match, flip back
+                            setTimeout(() => {
+                                card1.classList.remove('flipped');
+                                card2.classList.remove('flipped');
+                                card1.querySelector('.card-content').textContent = '?';
+                                card2.querySelector('.card-content').textContent = '?';
+                            }, 1000);
+                        }
+                        
+                        // Reset flipped cards
+                        setTimeout(() => {
+                            flippedCards = [];
+                        }, 1000);
+                    }
+                }
+            }
+            
+            // Multiple choice functionality
+            function setupMultipleChoice() {
+                // Add new question
+                document.getElementById('add-question').addEventListener('click', function() {
+                    const container = document.getElementById('questions-container');
+                    const newIndex = container.children.length;
+                    
+                    const questionItem = document.createElement('div');
+                    questionItem.className = 'question-item';
+                    questionItem.innerHTML = `
+                        <input type="text" class="question-text" placeholder="Question">
+                        <div class="options-container">
+                            <div class="option">
+                                <input type="radio" name="q${newIndex}-correct" value="0">
+                                <input type="text" class="option-text" placeholder="Option 1">
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q${newIndex}-correct" value="1">
+                                <input type="text" class="option-text" placeholder="Option 2">
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q${newIndex}-correct" value="2">
+                                <input type="text" class="option-text" placeholder="Option 3">
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="q${newIndex}-correct" value="3">
+                                <input type="text" class="option-text" placeholder="Option 4">
+                            </div>
+                        </div>
+                        <button class="remove-question">×</button>
+                    `;
+                    
+                    container.appendChild(questionItem);
+                    
+                    // Add event listener to the remove button
+                    questionItem.querySelector('.remove-question').addEventListener('click', function() {
+                        questionItem.remove();
+                    });
+                });
+                
+                // Save quiz
+                document.getElementById('save-quiz').addEventListener('click', function() {
+                    const title = document.getElementById('quiz-title').value.trim();
+                    const questionItems = document.querySelectorAll('.question-item');
+                    
+                    if (!title) {
+                        alert('Please enter a title for your quiz');
+                        return;
+                    }
+                    
+                    if (questionItems.length === 0) {
+                        alert('Please add at least one question');
+                        return;
+                    }
+                    
+                    const questions = [];
+                    let valid = true;
+                    
+                    questionItems.forEach((item, index) => {
+                        const questionText = item.querySelector('.question-text').value.trim();
+                        const options = item.querySelectorAll('.option-text');
+                        const correctOption = item.querySelector('input[type="radio"]:checked');
+                        
+                        if (!questionText) {
+                            alert(`Please enter a question for question #${index + 1}`);
+                            valid = false;
+                            return;
+                        }
+                        
+                        if (!correctOption) {
+                            alert(`Please select a correct answer for question #${index + 1}`);
+                            valid = false;
+                            return;
+                        }
+                        
+                        const optionValues = [];
+                        options.forEach(opt => {
+                            const value = opt.value.trim();
+                            if (!value) {
+                                alert(`Please fill in all options for question #${index + 1}`);
+                                valid = false;
+                                return;
+                            }
+                            optionValues.push(value);
+                        });
+                        
+                        if (!valid) return;
+                        
+                        questions.push({
+                            question: questionText,
+                            options: optionValues,
+                            correctIndex: parseInt(correctOption.value)
+                        });
+                    });
+                    
+                    if (!valid || questions.length === 0) return;
+                    
+                    const quizSet = {
+                        type: 'multiple',
+                        title: title,
+                        questions: questions,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    // Save to library
+                    libraryItems.push(quizSet);
+                    localStorage.setItem('squizyLibrary', JSON.stringify(libraryItems));
+                    
+                    alert('Quiz saved to library!');
+                    renderLibrary();
+                });
+                
+                // Play quiz
+                document.getElementById('play-quiz').addEventListener('click', function() {
+                    const title = document.getElementById('quiz-title').value.trim();
+                    const questionItems = document.querySelectorAll('.question-item');
+                    
+                    if (!title) {
+                        alert('Please enter a title for your quiz');
+                        return;
+                    }
+                    
+                    if (questionItems.length === 0) {
+                        alert('Please add at least one question');
+                        return;
+                    }
+                    
+                    const questions = [];
+                    let valid = true;
+                    
+                    questionItems.forEach((item, index) => {
+                        const questionText = item.querySelector('.question-text').value.trim();
+                        const options = item.querySelectorAll('.option-text');
+                        const correctOption = item.querySelector('input[type="radio"]:checked');
+                        
+                        if (!questionText) {
+                            alert(`Please enter a question for question #${index + 1}`);
+                            valid = false;
+                            return;
+                        }
+                        
+                        if (!correctOption) {
+                            alert(`Please select a correct answer for question #${index + 1}`);
+                            valid = false;
+                            return;
+                        }
+                        
+                        const optionValues = [];
+                        options.forEach(opt => {
+                            const value = opt.value.trim();
+                            if (!value) {
+                                alert(`Please fill in all options for question #${index + 1}`);
+                                valid = false;
+                                return;
+                            }
+                            optionValues.push(value);
+                        });
+                        
+                        if (!valid) return;
+                        
+                        questions.push({
+                            question: questionText,
+                            options: optionValues,
+                            correctIndex: parseInt(correctOption.value)
+                        });
+                    });
+                    
+                    if (!valid || questions.length === 0) return;
+                    
+                    currentSet = {
+                        type: 'multiple',
+                        title: title,
+                        questions: questions
+                    };
+                    
+                    document.getElementById('quiz-player').classList.remove('hidden');
+                    document.querySelector('#multiple .learning-creator').classList.add('hidden');
+                    
+                    startQuiz(currentSet);
+                });
+                
+                // Exit quiz
+                document.getElementById('exit-quiz').addEventListener('click', function() {
+                    document.getElementById('quiz-player').classList.add('hidden');
+                    document.querySelector('#multiple .learning-creator').classList.remove('hidden');
+                    document.getElementById('quiz-results').classList.add('hidden');
+                });
+            }
+            
+            function startQuiz(set) {
+                document.getElementById('quiz-set-title').textContent = set.title;
+                document.getElementById('total-questions').textContent = set.questions.length;
+                document.getElementById('current-question').textContent = '1';
+                
+                let currentQuestionIndex = 0;
+                let userAnswers = new Array(set.questions.length).fill(null);
+                
+                // Initialize first question
+                showQuestion(currentQuestionIndex);
+                
+                // Next question button
+                document.getElementById('next-question').addEventListener('click', function() {
+                    if (currentQuestionIndex < set.questions.length - 1) {
+                        saveAnswer(currentQuestionIndex);
+                        currentQuestionIndex++;
+                        showQuestion(currentQuestionIndex);
+                    }
+                });
+                
+                // Previous question button
+                document.getElementById('prev-question').addEventListener('click', function() {
+                    if (currentQuestionIndex > 0) {
+                        saveAnswer(currentQuestionIndex);
+                        currentQuestionIndex--;
+                        showQuestion(currentQuestionIndex);
+                    }
+                });
+                
+                // Submit quiz
+                document.getElementById('submit-quiz').addEventListener('click', function() {
+                    saveAnswer(currentQuestionIndex);
+                    
+                    // Calculate score
+                    let score = 0;
+                    userAnswers.forEach((answer, index) => {
+                        if (answer === set.questions[index].correctIndex) {
+                            score++;
+                        }
+                    });
+                    
+                    // Show results
+                    document.getElementById('quiz-score').textContent = score;
+                    document.getElementById('quiz-total').textContent = set.questions.length;
+                    document.getElementById('quiz-percentage').textContent = Math.round((score / set.questions.length) * 100);
+                    document.getElementById('quiz-results').classList.remove('hidden');
+                });
+                
+                function showQuestion(index) {
+                    const question = set.questions[index];
+                    document.getElementById('quiz-question').textContent = question.question;
+                    
+                    const optionsContainer = document.getElementById('quiz-options');
+                    optionsContainer.innerHTML = '';
+                    
+                    question.options.forEach((option, optIndex) => {
+                        const optionElement = document.createElement('div');
+                        optionElement.className = 'quiz-option';
+                        
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = 'quiz-answer';
+                        radio.value = optIndex;
+                        radio.id = `q${index}-opt${optIndex}`;
+                        
+                        // Check if this option was previously selected
+                        if (userAnswers[index] === optIndex) {
+                            radio.checked = true;
+                        }
+                        
+                        const label = document.createElement('label');
+                        label.htmlFor = `q${index}-opt${optIndex}`;
+                        label.textContent = option;
+                        
+                        optionElement.appendChild(radio);
+                        optionElement.appendChild(label);
+                        optionsContainer.appendChild(optionElement);
+                    });
+                    
+                    document.getElementById('current-question').textContent = index + 1;
+                }
+                
+                function saveAnswer(index) {
+                    const selectedOption = document.querySelector('input[name="quiz-answer"]:checked');
+                    userAnswers[index] = selectedOption ? parseInt(selectedOption.value) : null;
+                }
+            }
+            
+            // Utility functions
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+            
+            // Navigation highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function highlightNavLink() {
+                let index = sections.length;
+                
+                while (--index && window.scrollY + 100 < sections[index].offsetTop) {}
+                
+                navLinks.forEach((link) => link.classList.remove('active'));
+                navLinks[index].classList.add('active');
+            }
+
+            highlightNavLink();
+            window.addEventListener('scroll', highlightNavLink);
+        </script>
+    </main>
+</body>
+
+</html>
